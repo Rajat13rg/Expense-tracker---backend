@@ -22,6 +22,9 @@ app.use(
 app.use(express.json());
 
 connectDb();
+app.get('/', (req, res) => {
+    res.json({ message: "Hello from deployed backend!" });
+});
 
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/income", incomeRoutes);
